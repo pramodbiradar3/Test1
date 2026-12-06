@@ -1,0 +1,35 @@
+# Requirement: Excess and Trade Output Summary – FR-05
+
+I need to implement FR-05 of the Excess and Trade Monitoring solution.
+
+### Business Context
+1. Users upload Excess and Trade datasets together (Excel/CSV).
+2. File Validator Service validates uploaded columns.
+3. Document API stores files in Azure Blob Storage and publishes a Kafka message.
+4. Monitoring Engine processes the message, performs classification and rule evaluation (FR-02 to FR-04).
+5. Monitoring Engine sends the processed Output Summary records to our application through an API.
+
+### FR-05 Scope
+1. Receive a list of Output Summary records from Monitoring Engine.
+2. Persist the records for subsequent business review.
+3. Provide a review grid displaying classification, dominant rule and business-readable explanation.
+4. Support retrieving records by business date.
+
+### Business Rules
+- Monitoring Engine may provide only some columns from the attached Output Summary data model. Business Date and other agreed mandatory fields will always be provided.
+- All records in a single submission must have the same business date. Reject the entire request if multiple business dates are present.
+- Validate records individually; accept valid records and reject invalid records.
+- If existing records are available for the submitted business date, replace them with valid incoming records.
+- If no existing records exist, insert valid records.
+- If all incoming records are invalid, do not delete existing records.
+- Return successful record count and invalid records with rejection reasons.
+- Users must retrieve records with mandatory Business Date filtering, optional RXM_ID filtering, and pagination enabled by default. Support retrieving all matching records without pagination.
+- Direct task-list updates are outside Phase I MVP.
+
+### Reference
+Use the attached Output Summary data model image for proposed columns, business mappings and data types.
+
+### Expected Output
+Analyse the requirement, identify business ambiguities and gaps, and ask up to five clarification questions per round. Generate a BRS containing functional requirements, business rules, exceptions, scope, acceptance criteria, assumptions and gap register.
+
+Generate the BRS as DRAFT for my review. Do not approve it.
