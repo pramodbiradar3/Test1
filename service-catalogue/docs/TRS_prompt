@@ -1,0 +1,56 @@
+# Technical Requirement: Excess and Trade Output Summary – FR-05
+
+Analyse the approved BRS for FR-05 and the attached Output Summary data model image.
+
+### Technical Scope
+
+**1. PostgreSQL Persistence**
+- Create a new PostgreSQL table using the attached column names and data types.
+- Use PostgreSQL-generated identity `ID` as the primary key.
+- Provide a standalone `.sql` DDL script.
+- The script will be executed by a separate Liquibase project.
+- Include appropriate constraints and indexes.
+
+**2. Entity and DTO**
+- Create JPA Entity, request DTO and response DTO.
+- Never expose Entity classes directly through REST APIs.
+- Monitoring Engine may omit optional fields; establish mandatory and optional fields.
+
+**3. POST API**
+- Accept a list of Output Summary DTOs.
+- Validate records individually; accept valid records and reject invalid records.
+- Reject the entire request if records contain different business dates.
+- If valid records exist, delete existing records for that business date and save the valid incoming records.
+- If no existing records exist, insert directly.
+- If all records are invalid, do not delete existing records.
+- Perform deletion and insertion in a single transaction with rollback on persistence failure.
+- Return total submitted count, successful saved count, invalid count and invalid-record details with rejection reasons.
+
+**4. GET API**
+- Mandatory `businessDate` query parameter.
+- Optional `RXM_ID` filter.
+- Pagination enabled by default.
+- Support optional `pagination=false` to retrieve all matching records.
+- Return DTOs, never Entities.
+- Include appropriate pagination metadata.
+
+**5. Data Mapping**
+- `CLASSIFICATION`: final classification.
+- `RULE_ID`, `RULE_TYPE`, `RULE_AUTHORITY`: dominant rule information.
+- `COMMENT`: business-readable explanation.
+- `OUTCOME`: processing outcome.
+- Use the attached image for remaining column mappings.
+
+### Technical Analysis
+Evaluate existing application architecture, Java/Spring versions, PostgreSQL conventions, persistence patterns, validation, transaction management, API response conventions, security and audit requirements.
+
+Identify technical gaps, dependencies, prerequisites, risks and ambiguities. Define test scenarios covering partial success, all-invalid requests, mixed dates, replacement, rollback, pagination and filtering.
+
+Follow project standards: Sonar coverage >=90%, no new Fortify issues and no new VM15/Nexus IQ issues. TDD is mandatory for every implementation task.
+
+### Expected Output
+Generate a TRD containing proposed architecture, database model, DDL requirements, Entity/DTO design, POST/GET API contracts, validation and transaction behaviour, testing, acceptance criteria, prerequisites and gap register.
+
+Ask up to five clarification questions per round.
+
+Do not implement code, generate the implementation task breakdown or modify the application. Generate the TRD as DRAFT for my review and approval.
